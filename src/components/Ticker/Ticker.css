@@ -1,0 +1,22 @@
+.ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: #0d0d0d; 
+    color: white;
+    padding: 6px 0;
+    border-bottom: 1px solid #222;
+  }
+  
+  .ticker {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker-scroll 20s linear infinite;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  @keyframes ticker-scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  

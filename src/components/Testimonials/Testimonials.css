@@ -1,0 +1,184 @@
+/* global reset for this component */
+.testimonials,
+.testimonials * {
+  box-sizing: border-box;
+}
+
+/* MAIN SECTION */
+.testimonials {
+  margin: 65px auto;
+  margin-top: 20px;
+  margin-bottom: 190px;
+  padding: 0 80px;
+  position: relative;
+  max-width: 1100px;
+}
+
+/* NEXT / BACK BUTTONS */
+.next-btn,
+.back-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--teal-primary);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subtitle {
+  color: var(--text-dark);
+  margin: 0 0 4px 6px;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.next-btn {
+  right: 0;
+}
+
+.back-btn {
+  left: 0;
+}
+
+/* SLIDER WRAPPER */
+.slider {
+  overflow: hidden;
+  width: 100%;
+}
+
+/* UL = TRACK */
+.slider ul {
+  display: flex;
+  transition: transform 0.4s ease;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+  /* ensure items stretch to same height */
+}
+
+/* EACH SLIDE ITEM */
+.slider ul li {
+  list-style: none;
+  flex: 0 0 auto;
+  /* prevents shrinking */
+  width: 50%;
+  /* default: 2 cards per row on large screens */
+  padding: 10px;
+  /* internal spacing for the li */
+}
+
+/* CARD - make it fill the li so heights align */
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+  color: #303030;
+  line-height: 1.4;
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.user-info img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 12px;
+  border: 2px solid var(--teal-accent);
+}
+
+.user-info h3 {
+  color: var(--teal-primary);
+  margin: 0 0 4px 0;
+  font-size: 18px;
+}
+
+.user-info span {
+  font-size: 14px;
+  display: block;
+  color: #555;
+  line-height: 18px;
+}
+
+.subtitle {
+  font-size: 15px;
+}
+
+/* make sure paragraphs don't push layout oddly */
+.slide p {
+  margin: 0;
+  padding-top: 8px;
+  color: #444;
+  flex: 1 0 auto;
+  /* lets text area take remaining space but not force larger */
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .testimonials {
+    padding: 0 24px;
+  }
+
+  .next-btn,
+  .back-btn {
+    padding: 8px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .slider ul li {
+    width: 100%;
+    /* 1 card per row on mobile */
+    padding: 8px;
+  }
+
+  .slide {
+    padding: 16px;
+  }
+
+  .user-info img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-info {
+    display: block;
+    font-size: 11px;
+  }
+
+  .user-info img {
+    margin-bottom: 10px;
+  }
+
+  .user-info h3 {
+    font-size: 14px;
+  }
+
+  .slide p {
+    font-size: 12px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+}
